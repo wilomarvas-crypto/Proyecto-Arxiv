@@ -1,0 +1,12 @@
+digraph G { rankdir=TB; nodesep=0.5; ranksep=0.45; bgcolor=white; node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11, color="#1f4e79", penwidth=1.2]; edge [color="#555555", fontname="Helvetica", fontsize=9];
+raw [label="Capa cruda\ndata/raw/\narxiv-metadata-oai-snapshot.json\n(JSON por línea, Kaggle)", fillcolor="#e8eef6"];
+proc [label="Capa procesada\ndata/processed/\narxiv_ai_2007_2026_corpus.parquet\n(632 024 artículos únicos)", fillcolor="#dbe7f3"];
+mues [label="Muestra estratificada\ndata/processed/\n(20 000 artículos)", fillcolor="#dbe7f3"];
+res [label="Capa de resultados\ndata/outputs/\ndataset_visualizacion_powerbi.parquet\nmodels/*.joblib", fillcolor="#d5ecd9"];
+pbi [label="Capa de consumo\nPower BI\nTesis_arXiv_IA_2007_2026.pbix\n(modelo estrella)", fillcolor="#fde9d0"];
+raw -> proc [label="filtrar_arxiv.py + Power Query:\nfiltrado, fecha v1, limpieza"];
+proc -> mues [label="muestreo por\naño × categoría"];
+mues -> res [label="SciBERT · UMAP ·\nHDBSCAN · c-TF-IDF"];
+proc -> pbi [label="importación\nParquet"];
+res -> pbi;
+}
